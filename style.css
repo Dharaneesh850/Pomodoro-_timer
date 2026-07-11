@@ -1,0 +1,46 @@
+  .mainbox{
+    margin: 0 auto;
+    max-width: 400px;
+    text-align: center;
+    padding: 20px;
+     font-family: "Roboto",sans-serif;
+
+  }
+  .title{
+     font-size: 36px;
+     margin-bottom:10px ;
+     color: rgb(6, 6, 71);
+
+  }
+  .timer{
+    font-size: 70px;
+    color: rgb(42, 42, 58);
+  }
+
+  button{
+    font-size:19px ;
+    padding: 10px 20px ;
+    margin: 10px;
+    color: white;
+    background-color: rgb(85, 82, 82);
+    border: none;
+    border-radius:5px ;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: opacity.3s
+     ease-in-out;
+
+  }
+  button:hover {
+    opacity: .7;
+  }
+  #start{
+    background-color: green;
+  }
+  #stop{
+    background-color: rgb(139, 55, 55);
+
+  }
+  #reset{
+    background-color:rgb(76, 73, 73) ;
+  }
