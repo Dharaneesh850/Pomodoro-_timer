@@ -1,21 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pomodoro timer</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro_timer</title>
+<meta name="description" content="CHERATE is a premium Pomodoro focus timer. Stay focused, work smarter, rest better.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-     <div class="mainbox">
-    <h1 class="title">Pomodoro Timer</h1>
-    <p class="timer" id="timer">25:00 </p>
-    <div class="button_box">
-        <button id="start">Start</button>
-        <button id="stop">Stop</button>
-        <button id="reset">Reset</button>  
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <div class="glow-circle gc1"></div>
+  <div class="glow-circle gc2"></div>
+  <div class="glow-circle gc3"></div>
+  <div class="stars" id="stars"></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="brand"><span class="dot"></span> Pomodoro</div>
+  <div class="nav-links">
+    <a href="#timer">Timer</a>
+    <a href="#stats">Stats</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="eyebrow">🍅 The focus companion</span>
+
+  <div class="hero-mascot-stage">
+    <!-- Large hero tomato -->
+    <svg viewBox="0 0 200 200" role="img" aria-label="Cherate the tomato mascot">
+      <defs>
+        <radialGradient id="heroBody" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#ff9c81"/>
+          <stop offset="45%" stop-color="#FF6347"/>
+          <stop offset="100%" stop-color="#c8402b"/>
+        </radialGradient>
+      </defs>
+      <g class="leaf" fill="var(--leaf)">
+        <path d="M100 46 C 84 20, 56 18, 44 30 C 60 40, 76 46, 100 52 Z"/>
+      </g>
+      <g class="leaf l2" fill="var(--leaf-dark)">
+        <path d="M100 46 C 116 16, 148 16, 160 28 C 142 40, 122 46, 100 52 Z"/>
+      </g>
+      <g class="leaf l3" fill="var(--leaf)">
+        <path d="M100 40 C 100 14, 100 8, 100 8 C 100 8, 100 20, 100 50 Z" stroke="var(--leaf)" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <circle class="tomato-body" cx="100" cy="118" r="72" fill="url(#heroBody)"/>
+      <ellipse cx="72" cy="90" rx="16" ry="10" fill="rgba(255,255,255,0.25)"/>
+      <g fill="#1b0d08">
+        <ellipse class="eye left" cx="76" cy="112" rx="7" ry="9"/>
+        <ellipse class="eye right" cx="124" cy="112" rx="7" ry="9"/>
+      </g>
+      <circle cx="78.5" cy="108.5" r="2.2" fill="#fff"/>
+      <circle cx="126.5" cy="108.5" r="2.2" fill="#fff"/>
+      <path d="M78 142 Q100 158 122 142" stroke="#1b0d08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="132" r="9" fill="#ff8a72" opacity=".55"/>
+      <circle cx="140" cy="132" r="9" fill="#ff8a72" opacity=".55"/>
+    </svg>
+  </div>
+
+  <h1 class="title">FOCUS<span class="accent-letter">TIME</span></h1>
+  <p class="tagline"><strong>Stay Focused.</strong> Work Smarter.. </p>
+
+  <a class="scroll-cue" href="#timer" aria-label="Scroll to timer">
+    <span>Begin a session</span>
+    <span class="chev"></span>
+  </a>
+</header>
+
+<!-- ============ TIMER ============ -->
+<section id="timer" class="section-pad">
+  <div class="wrap" style="padding:0;">
+
+    <div class="modes" role="tablist" aria-label="Timer mode">
+      <button class="mode-card active" data-mode="focus" role="tab" aria-selected="true">
+        <span class="m-emoji">🍅</span>
+        <span class="m-label">Focus</span>
+        <span class="m-time">25 min</span>
+      </button>
+      <button class="mode-card" data-mode="short" role="tab" aria-selected="false">
+        <span class="m-emoji">☕</span>
+        <span class="m-label">Short Break</span>
+        <span class="m-time">5 min</span>
+      </button>
+      <button class="mode-card" data-mode="long" role="tab" aria-selected="false">
+        <span class="m-emoji">🌙</span>
+        <span class="m-label">Long Break</span>
+        <span class="m-time">15 min</span>
+      </button>
     </div>
+
+    <div class="timer-card">
+      <span class="mode-tag" id="modeTag">Focus Session</span>
+
+      <div class="ring-stage">
+        <svg viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF6347"/>
+              <stop offset="100%" stop-color="#FF8A00"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="150" cy="150" r="130"/>
+          <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="130"/>
+        </svg>
+        <div class="ring-center">
+          <div class="mascot-mini">
+            <!-- Mini mascot mirroring hero, driven by JS state classes -->
+            <svg class="mascot" id="mascot" viewBox="0 0 200 200" role="img" aria-hidden="true">
+              <defs>
+                <radialGradient id="miniBody" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#ff9c81"/>
+                  <stop offset="45%" stop-color="#FF6347"/>
+                  <stop offset="100%" stop-color="#c8402b"/>
+                </radialGradient>
+              </defs>
+              <text class="zzz" x="150" y="46" font-size="22" fill="#cfcac5" font-family="var(--font-display)">z z</text>
+              <g class="leaf" fill="var(--leaf)"><path d="M100 46 C 84 20, 56 18, 44 30 C 60 40, 76 46, 100 52 Z"/></g>
+              <g class="leaf l2" fill="var(--leaf-dark)"><path d="M100 46 C 116 16, 148 16, 160 28 C 142 40, 122 46, 100 52 Z"/></g>
+              <circle class="tomato-body" cx="100" cy="118" r="72" fill="url(#miniBody)"/>
+              <ellipse cx="72" cy="90" rx="16" ry="10" fill="rgba(255,255,255,0.25)"/>
+              <g fill="#1b0d08">
+                <ellipse class="eye left" cx="76" cy="112" rx="7" ry="9"/>
+                <ellipse class="eye right" cx="124" cy="112" rx="7" ry="9"/>
+              </g>
+              <circle cx="78.5" cy="108.5" r="2.2" fill="#fff"/>
+              <circle cx="126.5" cy="108.5" r="2.2" fill="#fff"/>
+              <path class="mouth-happy" d="M78 142 Q100 158 122 142" stroke="#1b0d08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <path class="mouth-sleep" d="M84 146 Q100 150 116 146" stroke="#1b0d08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <path class="mouth-sweat" d="M80 148 Q100 138 120 148" stroke="#1b0d08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <path class="mouth-dance" d="M76 140 Q100 162 124 140" stroke="#1b0d08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <ellipse class="sweat-drop" cx="140" cy="96" rx="4" ry="7" fill="#8fd6ff"/>
+              <circle cx="60" cy="132" r="9" fill="#ff8a72" opacity=".55"/>
+              <circle cx="140" cy="132" r="9" fill="#ff8a72" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="time-display" id="timeDisplay" aria-live="polite">25:00</div>
+        </div>
+      </div>
+
+      <p class="quote" id="quote">Stay focused.</p>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="startBtn">Start</button>
+        <button class="btn btn-ghost" id="pauseBtn">Pause</button>
+        <button class="btn btn-ghost" id="resetBtn">Reset</button>
+        <button class="btn btn-ghost" id="skipBtn">Skip</button>
+      </div>
     </div>
-    <script src="script.js"></script>
+
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section id="stats" class="section-pad" style="padding-top:0;">
+  <div class="wrap" style="padding:0;">
+    <div class="stats-heading">
+      <h2>Your progress, at a glance</h2>
+      <p>Every session adds up. Keep the streak alive.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statSessions">0</div>
+        <div class="stat-label">Completed Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statFocusTime">0m</div>
+        <div class="stat-label">Focus Time Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statStreak">1</div>
+        <div class="stat-label">Current Streak</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--
+<footer>
+  <p>Made with <span class="heart">❤️</span> by CHERATE "Dharaneesh"</p>
+  <p>Stay Focused <span class="foot-tomato">🍅</span></p>
+</footer> -->
+<script src="script.js"></script>
+
 </body>
 </html>
